@@ -4,17 +4,12 @@ from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db.models import Avg
 
 
-
-
 class Categoria(models.Model):
     nombre = models.CharField(max_length=100, unique=True)
     descripcion = models.TextField(blank=True)
 
-
     def __str__(self):
         return self.nombre
-
-
 
 
 class Pelicula(models.Model):
@@ -29,17 +24,20 @@ class Pelicula(models.Model):
         blank=True,
         related_name='peliculas'
     )
-
+    imagen = models.URLField(max_length=500, blank=True, null=True, verbose_name="URL de imagen")
 
     def __str__(self):
         return self.titulo
-
 
     def promedio_calificacion(self):
         promedio = self.resenas.aggregate(Avg('calificacion'))['calificacion__avg']
         return round(promedio, 1) if promedio else 0
 
+    def total_resenas(self):
+        return self.resenas.count()
 
+    def total_comentarios(self):
+        return self.resenas.exclude(comentario__isnull=True).exclude(comentario__exact='').count()
 
 
 class Resena(models.Model):
@@ -50,11 +48,9 @@ class Resena(models.Model):
     fecha_creacion = models.DateTimeField(auto_now_add=True)
     fecha_actualizacion = models.DateTimeField(auto_now=True)
 
-
     class Meta:
         ordering = ['-fecha_creacion']
         unique_together = ('pelicula', 'usuario')
-
 
     def __str__(self):
         return f"{self.usuario.username} - {self.pelicula.titulo} ({self.calificacion}★)"
