@@ -4,15 +4,17 @@ from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth.models import User
 from django.contrib import messages
+from django.db import IntegrityError
 from django.db.models import Count
 from .models import Pelicula, Categoria, Resena
 from .forms import PeliculaForm, CategoriaForm, ResenaForm
 
-
 from functools import wraps
+
 
 def es_admin(user):
     return user.is_authenticated and (user.is_staff or user.is_superuser)
+
 
 def solo_admin(view_func):
     @wraps(view_func)
@@ -70,12 +72,12 @@ def cerrar_sesion(request):
 
 
 # ==========================================
-# INICIO Y DASHBOARD ADMINISTRATIVO (SPRINT 3)
+# INICIO Y DASHBOARD ADMINISTRATIVO
 # ==========================================
 
 def inicio(request):
     categorias = Categoria.objects.all()
-    peliculas = Pelicula.objects.select_related('categoria').all()
+    peliculas = Pelicula.objects.select_related('categoria').prefetch_related('resenas').all()
     peliculas_recientes = peliculas.order_by('-id')[:6]
     return render(request, 'inicio.html', {
         'categorias': categorias,
@@ -91,9 +93,10 @@ def dashboard_admin(request):
     total_peliculas = Pelicula.objects.count()
     total_categorias = Categoria.objects.count()
     total_resenas = Resena.objects.count()
+    total_comentarios = Resena.objects.exclude(comentario_isnull=True).exclude(comentario_exact='').count()
     total_usuarios = User.objects.count()
 
-    peliculas_recientes = Pelicula.objects.select_related('categoria').order_by('-id')[:5]
+    peliculas_recientes = Pelicula.objects.select_related('categoria').prefetch_related('resenas').order_by('-id')[:5]
     categorias_con_conteo = Categoria.objects.annotate(num_peliculas=Count('peliculas')).order_by('-num_peliculas')
     resenas_recientes = Resena.objects.select_related('pelicula', 'usuario').order_by('-fecha_creacion')[:5]
 
@@ -101,6 +104,7 @@ def dashboard_admin(request):
         'total_peliculas': total_peliculas,
         'total_categorias': total_categorias,
         'total_resenas': total_resenas,
+        'total_comentarios': total_comentarios,
         'total_usuarios': total_usuarios,
         'peliculas_recientes': peliculas_recientes,
         'categorias_con_conteo': categorias_con_conteo,
@@ -113,7 +117,7 @@ def dashboard_admin(request):
 # ==========================================
 
 def lista_peliculas(request):
-    peliculas = Pelicula.objects.select_related('categoria').all().order_by('-id')
+    peliculas = Pelicula.objects.select_related('categoria').prefetch_related('resenas').all().order_by('-id')
     categorias = Categoria.objects.all()
     return render(request, 'lista_peliculas.html', {
         'peliculas': peliculas,
@@ -213,7 +217,7 @@ def eliminar_categoria(request, pk):
 
 
 # ==========================================
-# CRUD DE RESEÑAS Y CALIFICACIONES (TAREA 2)
+# CRUD DE RESEÑAS Y CALIFICACIONES (SPRINT 4 - TAREA 2)
 # ==========================================
 
 def detalle_pelicula(request, pk):
@@ -231,11 +235,14 @@ def detalle_pelicula(request, pk):
 
         form = ResenaForm(request.POST)
         if form.is_valid():
-            resena = form.save(commit=False)
-            resena.pelicula = pelicula
-            resena.usuario = request.user
-            resena.save()
-            messages.success(request, '¡Tu reseña y calificación se publicaron correctamente!')
+            try:
+                resena = form.save(commit=False)
+                resena.pelicula = pelicula
+                resena.usuario = request.user
+                resena.save()
+                messages.success(request, '¡Tu reseña y calificación se publicaron correctamente!')
+            except IntegrityError:
+                messages.warning(request, 'Ya existe una reseña tuya para esta película.')
             return redirect('detalle_pelicula', pk=pk)
     else:
         form = ResenaForm()
@@ -245,6 +252,9 @@ def detalle_pelicula(request, pk):
         'resenas': resenas,
         'form': form,
         'ya_reseno': ya_reseno,
+        'total_resenas': pelicula.total_resenas(),
+        'total_comentarios': pelicula.total_comentarios(),
+        'promedio_calificacion': pelicula.promedio_calificacion(),
     })
 
 
@@ -283,5 +293,5 @@ def eliminar_resena(request, pk):
     return render(request, 'confirmar_eliminar.html', {
         'objeto': f'la reseña de "{resena.pelicula.titulo}"',
         'tipo': 'reseña',
-        'url_cancelar': 'lista_peliculas'
+        'url_cancelar': 'detalle_pelicula'
     })
