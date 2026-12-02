@@ -119,9 +119,18 @@ def dashboard_admin(request):
 def lista_peliculas(request):
     peliculas = Pelicula.objects.select_related('categoria').prefetch_related('resenas').all().order_by('-id')
     categorias = Categoria.objects.all()
+    total_peliculas = peliculas.count()
+    total_categorias = categorias.count()
+    total_resenas = Resena.objects.count()
+    total_comentarios = Resena.objects.exclude(comentario__isnull=True).exclude(comentario__exact='').count()
+
     return render(request, 'lista_peliculas.html', {
         'peliculas': peliculas,
         'categorias': categorias,
+        'total_peliculas': total_peliculas,
+        'total_categorias': total_categorias,
+        'total_resenas': total_resenas,
+        'total_comentarios': total_comentarios,
     })
 
 
