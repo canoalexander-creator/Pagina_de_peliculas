@@ -15,7 +15,52 @@
         </a>
     {% endif %}
 </div>
-
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card card-cine border-secondary shadow-sm h-100">
+            <div class="card-body py-3 px-3 d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-secondary small d-block">Películas</span>
+                    <h4 class="fw-bold text-white mb-0">{{ total_peliculas }}</h4>
+                </div>
+                <i class="bi bi-film fs-2 text-danger"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card card-cine border-secondary shadow-sm h-100">
+            <div class="card-body py-3 px-3 d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-secondary small d-block">Categorías</span>
+                    <h4 class="fw-bold text-white mb-0">{{ total_categorias }}</h4>
+                </div>
+                <i class="bi bi-tags-fill fs-2 text-warning"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card card-cine border-secondary shadow-sm h-100">
+            <div class="card-body py-3 px-3 d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-secondary small d-block">Reseñas</span>
+                    <h4 class="fw-bold text-white mb-0">{{ total_resenas }}</h4>
+                </div>
+                <i class="bi bi-star-fill fs-2 text-info"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card card-cine border-secondary shadow-sm h-100">
+            <div class="card-body py-3 px-3 d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-secondary small d-block">Comentarios</span>
+                    <h4 class="fw-bold text-white mb-0">{{ total_comentarios }}</h4>
+                </div>
+                <i class="bi bi-chat-left-text-fill fs-2 text-success"></i>
+            </div>
+        </div>
+    </div>
+</div>
 <!-- Vista en Tarjetas (Catálogo) -->
 <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-5">
     {% for pelicula in peliculas %}
