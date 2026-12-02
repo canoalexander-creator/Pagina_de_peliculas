@@ -93,7 +93,7 @@ def dashboard_admin(request):
     total_peliculas = Pelicula.objects.count()
     total_categorias = Categoria.objects.count()
     total_resenas = Resena.objects.count()
-    total_comentarios = Resena.objects.exclude(comentario_isnull=True).exclude(comentario_exact='').count()
+    total_comentarios = Resena.objects.exclude(comentario__isnull=True).exclude(comentario__exact='').count()
     total_usuarios = User.objects.count()
 
     peliculas_recientes = Pelicula.objects.select_related('categoria').prefetch_related('resenas').order_by('-id')[:5]
