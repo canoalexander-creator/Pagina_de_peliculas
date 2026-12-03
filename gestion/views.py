@@ -1,15 +1,14 @@
+from functools import wraps
 from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth import login, logout, authenticate
+from django.contrib.auth import login, logout
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth.models import User
 from django.contrib import messages
 from django.db import IntegrityError
-from django.db.models import Count
+from django.db.models import Count, Avg, Q
 from .models import Pelicula, Categoria, Resena
 from .forms import PeliculaForm, CategoriaForm, ResenaForm
-
-from functools import wraps
 
 
 def es_admin(user):
@@ -27,6 +26,22 @@ def solo_admin(view_func):
             return redirect('inicio')
         return view_func(request, *args, **kwargs)
     return _wrapped_view
+
+
+def _queryset_peliculas_optimizado():
+    """
+    Devuelve el queryset de películas con categoría (JOIN) y métricas calculadas
+    en una sola consulta SQL, alimentando los métodos del modelo sin queries N+1.
+    """
+    return Pelicula.objects.select_related('categoria').annotate(
+        avg_calificacion=Avg('resenas__calificacion'),
+        num_resenas=Count('resenas', distinct=True),
+        num_comentarios=Count(
+            'resenas',
+            filter=~Q(resenas__comentario__isnull=True) & ~Q(resenas__comentario__exact=''),
+            distinct=True
+        ),
+    )
 
 
 # ==========================================
@@ -77,8 +92,8 @@ def cerrar_sesion(request):
 
 def inicio(request):
     categorias = Categoria.objects.all()
-    peliculas = Pelicula.objects.select_related('categoria').prefetch_related('resenas').all()
-    peliculas_recientes = peliculas.order_by('-id')[:6]
+    peliculas = _queryset_peliculas_optimizado().order_by('-id')
+    peliculas_recientes = peliculas[:6]
     return render(request, 'inicio.html', {
         'categorias': categorias,
         'peliculas': peliculas,
@@ -90,22 +105,26 @@ def inicio(request):
 
 @user_passes_test(es_admin, login_url='login')
 def dashboard_admin(request):
-    total_peliculas = Pelicula.objects.count()
-    total_categorias = Categoria.objects.count()
-    total_resenas = Resena.objects.count()
-    total_comentarios = Resena.objects.exclude(comentario__isnull=True).exclude(comentario__exact='').count()
-    total_usuarios = User.objects.count()
+    resumen_resenas = Resena.objects.aggregate(
+        total_resenas=Count('id'),
+        total_comentarios=Count(
+            'id',
+            filter=~Q(comentario__isnull=True) & ~Q(comentario__exact='')
+        )
+    )
 
-    peliculas_recientes = Pelicula.objects.select_related('categoria').prefetch_related('resenas').order_by('-id')[:5]
-    categorias_con_conteo = Categoria.objects.annotate(num_peliculas=Count('peliculas')).order_by('-num_peliculas')
+    peliculas_recientes = _queryset_peliculas_optimizado().order_by('-id')[:5]
+    categorias_con_conteo = Categoria.objects.annotate(
+        num_peliculas=Count('peliculas')
+    ).order_by('-num_peliculas')
     resenas_recientes = Resena.objects.select_related('pelicula', 'usuario').order_by('-fecha_creacion')[:5]
 
     return render(request, 'dashboard.html', {
-        'total_peliculas': total_peliculas,
-        'total_categorias': total_categorias,
-        'total_resenas': total_resenas,
-        'total_comentarios': total_comentarios,
-        'total_usuarios': total_usuarios,
+        'total_peliculas': Pelicula.objects.count(),
+        'total_categorias': Categoria.objects.count(),
+        'total_resenas': resumen_resenas['total_resenas'] or 0,
+        'total_comentarios': resumen_resenas['total_comentarios'] or 0,
+        'total_usuarios': User.objects.count(),
         'peliculas_recientes': peliculas_recientes,
         'categorias_con_conteo': categorias_con_conteo,
         'resenas_recientes': resenas_recientes,
@@ -117,20 +136,23 @@ def dashboard_admin(request):
 # ==========================================
 
 def lista_peliculas(request):
-    peliculas = Pelicula.objects.select_related('categoria').prefetch_related('resenas').all().order_by('-id')
+    peliculas = _queryset_peliculas_optimizado().order_by('-id')
     categorias = Categoria.objects.all()
-    total_peliculas = peliculas.count()
-    total_categorias = categorias.count()
-    total_resenas = Resena.objects.count()
-    total_comentarios = Resena.objects.exclude(comentario__isnull=True).exclude(comentario__exact='').count()
+    resumen_resenas = Resena.objects.aggregate(
+        total_resenas=Count('id'),
+        total_comentarios=Count(
+            'id',
+            filter=~Q(comentario__isnull=True) & ~Q(comentario__exact='')
+        )
+    )
 
     return render(request, 'lista_peliculas.html', {
         'peliculas': peliculas,
         'categorias': categorias,
-        'total_peliculas': total_peliculas,
-        'total_categorias': total_categorias,
-        'total_resenas': total_resenas,
-        'total_comentarios': total_comentarios,
+        'total_peliculas': peliculas.count(),
+        'total_categorias': categorias.count(),
+        'total_resenas': resumen_resenas['total_resenas'] or 0,
+        'total_comentarios': resumen_resenas['total_comentarios'] or 0,
     })
 
 
@@ -180,7 +202,9 @@ def eliminar_pelicula(request, pk):
 # ==========================================
 
 def lista_categorias(request):
-    categorias = Categoria.objects.all().order_by('nombre')
+    categorias = Categoria.objects.annotate(
+        num_peliculas=Count('peliculas')
+    ).order_by('nombre')
     return render(request, 'lista_categorias.html', {'categorias': categorias})
 
 
@@ -226,11 +250,11 @@ def eliminar_categoria(request, pk):
 
 
 # ==========================================
-# CRUD DE RESEÑAS Y CALIFICACIONES (SPRINT 4 - TAREA 2)
+# CRUD DE RESEÑAS Y CALIFICACIONES
 # ==========================================
 
 def detalle_pelicula(request, pk):
-    pelicula = get_object_or_404(Pelicula, pk=pk)
+    pelicula = get_object_or_404(_queryset_peliculas_optimizado(), pk=pk)
     resenas = pelicula.resenas.select_related('usuario').all()
     ya_reseno = request.user.is_authenticated and resenas.filter(usuario=request.user).exists()
 

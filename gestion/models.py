@@ -1,7 +1,7 @@
 from django.db import models
+from django.db.models import Avg
 from django.contrib.auth.models import User
 from django.core.validators import MinValueValidator, MaxValueValidator
-from django.db.models import Avg
 
 
 class Categoria(models.Model):
@@ -30,13 +30,19 @@ class Pelicula(models.Model):
         return self.titulo
 
     def promedio_calificacion(self):
+        if hasattr(self, 'avg_calificacion'):
+            return round(self.avg_calificacion, 1) if self.avg_calificacion else 0
         promedio = self.resenas.aggregate(Avg('calificacion'))['calificacion__avg']
         return round(promedio, 1) if promedio else 0
 
     def total_resenas(self):
+        if hasattr(self, 'num_resenas'):
+            return self.num_resenas
         return self.resenas.count()
 
     def total_comentarios(self):
+        if hasattr(self, 'num_comentarios'):
+            return self.num_comentarios
         return self.resenas.exclude(comentario__isnull=True).exclude(comentario__exact='').count()
 
 
