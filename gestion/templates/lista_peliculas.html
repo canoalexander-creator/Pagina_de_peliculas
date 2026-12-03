@@ -73,15 +73,15 @@
                 <img src="{{ pelicula.imagen }}"
                      class="card-img-top"
                      alt="{{ pelicula.titulo }}"
-                     style="height: 260px; object-fit: cover; border-bottom: 1px solid rgba(255,255,255,0.1);"
+                     style="height: 360px; width: 100%; object-fit: contain; background-color: #0b0d12; border-bottom: 1px solid rgba(255,255,255,0.1);"
                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                 <div class="bg-dark align-items-center justify-content-center text-secondary"
-                     style="height: 260px; display: none; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                     style="height: 360px; display: none; border-bottom: 1px solid rgba(255,255,255,0.1);">
                     <i class="bi bi-film fs-1"></i>
                 </div>
             {% else %}
                 <div class="bg-dark d-flex align-items-center justify-content-center text-secondary"
-                     style="height: 260px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                     style="height: 360px; border-bottom: 1px solid rgba(255,255,255,0.1);">
                     <i class="bi bi-film fs-1"></i>
                 </div>
             {% endif %}
@@ -109,7 +109,7 @@
                     {{ pelicula.sinopsis|default:"Sin sinopsis disponible."|truncatewords:25 }}
                 </p>
 
-                <!-- Contadores por película (Tarea 3) -->
+                <!-- Contadores por película -->
                 <div class="d-flex flex-wrap gap-2 mb-3">
                     <span class="badge bg-dark border border-info text-info">
                         <i class="bi bi-star-fill me-1"></i>Reseñas: {{ pelicula.total_resenas }}
