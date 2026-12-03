@@ -5,14 +5,19 @@ from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth.models import User
 from django.contrib import messages
+from django.core.paginator import Paginator
 from django.db import IntegrityError
 from django.db.models import Count, Avg, Q
 from .models import Pelicula, Categoria, Resena
 from .forms import PeliculaForm, CategoriaForm, ResenaForm
 
 
+
+
 def es_admin(user):
     return user.is_authenticated and (user.is_staff or user.is_superuser)
+
+
 
 
 def solo_admin(view_func):
@@ -26,6 +31,8 @@ def solo_admin(view_func):
             return redirect('inicio')
         return view_func(request, *args, **kwargs)
     return _wrapped_view
+
+
 
 
 def _queryset_peliculas_optimizado():
@@ -44,9 +51,12 @@ def _queryset_peliculas_optimizado():
     )
 
 
+
+
 # ==========================================
 # AUTENTICACIÓN Y REGISTRO
 # ==========================================
+
 
 def registro_usuario(request):
     if request.user.is_authenticated:
@@ -61,6 +71,8 @@ def registro_usuario(request):
     else:
         form = UserCreationForm()
     return render(request, 'registro.html', {'form': form})
+
+
 
 
 def iniciar_sesion(request):
@@ -80,15 +92,20 @@ def iniciar_sesion(request):
     return render(request, 'login.html', {'form': form})
 
 
+
+
 def cerrar_sesion(request):
     logout(request)
     messages.info(request, 'Has cerrado sesión correctamente.')
     return redirect('inicio')
 
 
+
+
 # ==========================================
 # INICIO Y DASHBOARD ADMINISTRATIVO
 # ==========================================
+
 
 def inicio(request):
     categorias = Categoria.objects.all()
@@ -103,6 +120,8 @@ def inicio(request):
     })
 
 
+
+
 @user_passes_test(es_admin, login_url='login')
 def dashboard_admin(request):
     resumen_resenas = Resena.objects.aggregate(
@@ -113,11 +132,13 @@ def dashboard_admin(request):
         )
     )
 
+
     peliculas_recientes = _queryset_peliculas_optimizado().order_by('-id')[:5]
     categorias_con_conteo = Categoria.objects.annotate(
         num_peliculas=Count('peliculas')
     ).order_by('-num_peliculas')
     resenas_recientes = Resena.objects.select_related('pelicula', 'usuario').order_by('-fecha_creacion')[:5]
+
 
     return render(request, 'dashboard.html', {
         'total_peliculas': Pelicula.objects.count(),
@@ -131,13 +152,35 @@ def dashboard_admin(request):
     })
 
 
+
+
 # ==========================================
-# CRUD DE PELÍCULAS
+# CRUD DE PELÍCULAS (CON BÚSQUEDA, FILTRO Y PAGINACIÓN)
 # ==========================================
 
+
 def lista_peliculas(request):
-    peliculas = _queryset_peliculas_optimizado().order_by('-id')
-    categorias = Categoria.objects.all()
+    q = request.GET.get('q', '').strip()
+    categoria_id = request.GET.get('categoria', '').strip()
+
+
+    peliculas_qs = _queryset_peliculas_optimizado().order_by('-id')
+
+
+    if q:
+        peliculas_qs = peliculas_qs.filter(titulo__icontains=q)
+
+
+    if categoria_id:
+        peliculas_qs = peliculas_qs.filter(categoria_id=categoria_id)
+
+
+    paginator = Paginator(peliculas_qs, 6)  # 6 películas por página
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
+
+    categorias = Categoria.objects.all().order_by('nombre')
     resumen_resenas = Resena.objects.aggregate(
         total_resenas=Count('id'),
         total_comentarios=Count(
@@ -146,14 +189,20 @@ def lista_peliculas(request):
         )
     )
 
+
     return render(request, 'lista_peliculas.html', {
-        'peliculas': peliculas,
+        'peliculas': page_obj,
+        'page_obj': page_obj,
         'categorias': categorias,
-        'total_peliculas': peliculas.count(),
+        'q': q,
+        'categoria_seleccionada': categoria_id,
+        'total_peliculas': Pelicula.objects.count(),
         'total_categorias': categorias.count(),
         'total_resenas': resumen_resenas['total_resenas'] or 0,
         'total_comentarios': resumen_resenas['total_comentarios'] or 0,
     })
+
+
 
 
 @user_passes_test(es_admin, login_url='login')
@@ -167,6 +216,8 @@ def crear_pelicula(request):
     else:
         form = PeliculaForm()
     return render(request, 'form_pelicula.html', {'form': form, 'accion': 'Agregar'})
+
+
 
 
 @user_passes_test(es_admin, login_url='login')
@@ -183,6 +234,8 @@ def editar_pelicula(request, pk):
     return render(request, 'form_pelicula.html', {'form': form, 'accion': 'Editar'})
 
 
+
+
 @user_passes_test(es_admin, login_url='login')
 def eliminar_pelicula(request, pk):
     pelicula = get_object_or_404(Pelicula, pk=pk)
@@ -197,15 +250,20 @@ def eliminar_pelicula(request, pk):
     })
 
 
+
+
 # ==========================================
 # CRUD DE CATEGORÍAS
 # ==========================================
+
 
 def lista_categorias(request):
     categorias = Categoria.objects.annotate(
         num_peliculas=Count('peliculas')
     ).order_by('nombre')
     return render(request, 'lista_categorias.html', {'categorias': categorias})
+
+
 
 
 @user_passes_test(es_admin, login_url='login')
@@ -219,6 +277,8 @@ def crear_categoria(request):
     else:
         form = CategoriaForm()
     return render(request, 'form_categoria.html', {'form': form, 'accion': 'Agregar'})
+
+
 
 
 @user_passes_test(es_admin, login_url='login')
@@ -235,6 +295,8 @@ def editar_categoria(request, pk):
     return render(request, 'form_categoria.html', {'form': form, 'accion': 'Editar'})
 
 
+
+
 @user_passes_test(es_admin, login_url='login')
 def eliminar_categoria(request, pk):
     categoria = get_object_or_404(Categoria, pk=pk)
@@ -249,14 +311,18 @@ def eliminar_categoria(request, pk):
     })
 
 
+
+
 # ==========================================
 # CRUD DE RESEÑAS Y CALIFICACIONES
 # ==========================================
+
 
 def detalle_pelicula(request, pk):
     pelicula = get_object_or_404(_queryset_peliculas_optimizado(), pk=pk)
     resenas = pelicula.resenas.select_related('usuario').all()
     ya_reseno = request.user.is_authenticated and resenas.filter(usuario=request.user).exists()
+
 
     if request.method == 'POST':
         if not request.user.is_authenticated:
@@ -265,6 +331,7 @@ def detalle_pelicula(request, pk):
         if ya_reseno:
             messages.warning(request, 'Ya publicaste una reseña para esta película. Puedes editarla abajo.')
             return redirect('detalle_pelicula', pk=pk)
+
 
         form = ResenaForm(request.POST)
         if form.is_valid():
@@ -280,6 +347,7 @@ def detalle_pelicula(request, pk):
     else:
         form = ResenaForm()
 
+
     return render(request, 'detalle_pelicula.html', {
         'pelicula': pelicula,
         'resenas': resenas,
@@ -291,12 +359,15 @@ def detalle_pelicula(request, pk):
     })
 
 
+
+
 @login_required
 def editar_resena(request, pk):
     resena = get_object_or_404(Resena, pk=pk)
     if resena.usuario != request.user and not es_admin(request.user):
         messages.error(request, 'No tienes permiso para editar esta reseña.')
         return redirect('detalle_pelicula', pk=resena.pelicula.pk)
+
 
     if request.method == 'POST':
         form = ResenaForm(request.POST, instance=resena)
@@ -307,7 +378,10 @@ def editar_resena(request, pk):
     else:
         form = ResenaForm(instance=resena)
 
+
     return render(request, 'form_resena.html', {'form': form, 'resena': resena})
+
+
 
 
 @login_required
@@ -318,10 +392,12 @@ def eliminar_resena(request, pk):
         messages.error(request, 'No tienes permiso para eliminar esta reseña.')
         return redirect('detalle_pelicula', pk=pelicula_pk)
 
+
     if request.method == 'POST':
         resena.delete()
         messages.success(request, 'Reseña eliminada correctamente.')
         return redirect('detalle_pelicula', pk=pelicula_pk)
+
 
     return render(request, 'confirmar_eliminar.html', {
         'objeto': f'la reseña de "{resena.pelicula.titulo}"',
