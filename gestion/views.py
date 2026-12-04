@@ -68,6 +68,8 @@ def registro_usuario(request):
             login(request, user)
             messages.success(request, f'¡Bienvenido, {user.username}! Tu cuenta fue creada.')
             return redirect('inicio')
+        else:
+            messages.error(request, 'Revisa los datos del formulario de registro.')
     else:
         form = UserCreationForm()
     return render(request, 'registro.html', {'form': form})
@@ -155,7 +157,7 @@ def dashboard_admin(request):
 
 
 # ==========================================
-# CRUD DE PELÍCULAS (CON BÚSQUEDA, FILTRO Y PAGINACIÓN)
+# CRUD DE PELÍCULAS (CON VALIDACIÓN DE EXISTENCIAS Y MENSAJES)
 # ==========================================
 
 
@@ -172,10 +174,19 @@ def lista_peliculas(request):
 
 
     if categoria_id:
+        # Validar que el ID sea numérico y que la categoría exista en BD
+        if not categoria_id.isdigit() or not Categoria.objects.filter(pk=categoria_id).exists():
+            messages.warning(request, 'La categoría seleccionada no existe o fue eliminada.')
+            return redirect('lista_peliculas')
         peliculas_qs = peliculas_qs.filter(categoria_id=categoria_id)
 
 
-    paginator = Paginator(peliculas_qs, 6)  # 6 películas por página
+    # Mensaje dinámico si el filtro/búsqueda no encontró existencias
+    if (q or categoria_id) and not peliculas_qs.exists():
+        messages.info(request, 'No se encontraron películas que coincidan con tu búsqueda.')
+
+
+    paginator = Paginator(peliculas_qs, 6)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
 
@@ -207,12 +218,27 @@ def lista_peliculas(request):
 
 @user_passes_test(es_admin, login_url='login')
 def crear_pelicula(request):
+    # Validar que exista al menos una categoría antes de registrar películas
+    if not Categoria.objects.exists():
+        messages.warning(request, 'Debes registrar al menos una categoría antes de agregar películas.')
+        return redirect('crear_categoria')
+
+
     if request.method == 'POST':
         form = PeliculaForm(request.POST)
         if form.is_valid():
-            form.save()
-            messages.success(request, 'Película agregada correctamente.')
+            titulo = form.cleaned_data['titulo'].strip()
+            # Validar existencia previa (evitar duplicados)
+            if Pelicula.objects.filter(titulo__iexact=titulo).exists():
+                messages.warning(request, f'La película "{titulo}" ya existe en el catálogo.')
+                return render(request, 'form_pelicula.html', {'form': form, 'accion': 'Agregar'})
+
+
+            pelicula = form.save()
+            messages.success(request, f'Película "{pelicula.titulo}" agregada correctamente.')
             return redirect('lista_peliculas')
+        else:
+            messages.error(request, 'No se pudo guardar la película. Verifica los campos marcados.')
     else:
         form = PeliculaForm()
     return render(request, 'form_pelicula.html', {'form': form, 'accion': 'Agregar'})
@@ -222,13 +248,27 @@ def crear_pelicula(request):
 
 @user_passes_test(es_admin, login_url='login')
 def editar_pelicula(request, pk):
-    pelicula = get_object_or_404(Pelicula, pk=pk)
+    pelicula = Pelicula.objects.filter(pk=pk).first()
+    if not pelicula:
+        messages.error(request, 'La película que intentas editar no existe o ya fue eliminada.')
+        return redirect('lista_peliculas')
+
+
     if request.method == 'POST':
         form = PeliculaForm(request.POST, instance=pelicula)
         if form.is_valid():
+            titulo = form.cleaned_data['titulo'].strip()
+            # Validar que no exista otra película con el mismo título
+            if Pelicula.objects.filter(titulo__iexact=titulo).exclude(pk=pelicula.pk).exists():
+                messages.warning(request, f'Ya existe otra película registrada con el título "{titulo}".')
+                return render(request, 'form_pelicula.html', {'form': form, 'accion': 'Editar'})
+
+
             form.save()
-            messages.success(request, 'Película actualizada correctamente.')
+            messages.success(request, f'Película "{pelicula.titulo}" actualizada correctamente.')
             return redirect('lista_peliculas')
+        else:
+            messages.error(request, 'No se pudieron guardar los cambios. Revisa el formulario.')
     else:
         form = PeliculaForm(instance=pelicula)
     return render(request, 'form_pelicula.html', {'form': form, 'accion': 'Editar'})
@@ -238,10 +278,16 @@ def editar_pelicula(request, pk):
 
 @user_passes_test(es_admin, login_url='login')
 def eliminar_pelicula(request, pk):
-    pelicula = get_object_or_404(Pelicula, pk=pk)
+    pelicula = Pelicula.objects.filter(pk=pk).first()
+    if not pelicula:
+        messages.error(request, 'La película que intentas eliminar no existe o ya fue borrada.')
+        return redirect('lista_peliculas')
+
+
     if request.method == 'POST':
+        titulo = pelicula.titulo
         pelicula.delete()
-        messages.success(request, 'Película eliminada correctamente.')
+        messages.success(request, f'Película "{titulo}" eliminada correctamente.')
         return redirect('lista_peliculas')
     return render(request, 'confirmar_eliminar.html', {
         'objeto': pelicula.titulo,
@@ -253,7 +299,7 @@ def eliminar_pelicula(request, pk):
 
 
 # ==========================================
-# CRUD DE CATEGORÍAS
+# CRUD DE CATEGORÍAS (CON VALIDACIÓN DE EXISTENCIAS)
 # ==========================================
 
 
@@ -271,9 +317,17 @@ def crear_categoria(request):
     if request.method == 'POST':
         form = CategoriaForm(request.POST)
         if form.is_valid():
-            form.save()
-            messages.success(request, 'Categoría creada correctamente.')
+            nombre = form.cleaned_data['nombre'].strip()
+            if Categoria.objects.filter(nombre__iexact=nombre).exists():
+                messages.warning(request, f'La categoría "{nombre}" ya existe.')
+                return render(request, 'form_categoria.html', {'form': form, 'accion': 'Agregar'})
+
+
+            categoria = form.save()
+            messages.success(request, f'Categoría "{categoria.nombre}" creada correctamente.')
             return redirect('lista_categorias')
+        else:
+            messages.error(request, 'No se pudo crear la categoría. Revisa los datos.')
     else:
         form = CategoriaForm()
     return render(request, 'form_categoria.html', {'form': form, 'accion': 'Agregar'})
@@ -283,13 +337,26 @@ def crear_categoria(request):
 
 @user_passes_test(es_admin, login_url='login')
 def editar_categoria(request, pk):
-    categoria = get_object_or_404(Categoria, pk=pk)
+    categoria = Categoria.objects.filter(pk=pk).first()
+    if not categoria:
+        messages.error(request, 'La categoría que intentas editar no existe.')
+        return redirect('lista_categorias')
+
+
     if request.method == 'POST':
         form = CategoriaForm(request.POST, instance=categoria)
         if form.is_valid():
+            nombre = form.cleaned_data['nombre'].strip()
+            if Categoria.objects.filter(nombre__iexact=nombre).exclude(pk=categoria.pk).exists():
+                messages.warning(request, f'Ya existe otra categoría llamada "{nombre}".')
+                return render(request, 'form_categoria.html', {'form': form, 'accion': 'Editar'})
+
+
             form.save()
-            messages.success(request, 'Categoría actualizada correctamente.')
+            messages.success(request, f'Categoría "{categoria.nombre}" actualizada correctamente.')
             return redirect('lista_categorias')
+        else:
+            messages.error(request, 'No se pudo actualizar la categoría.')
     else:
         form = CategoriaForm(instance=categoria)
     return render(request, 'form_categoria.html', {'form': form, 'accion': 'Editar'})
@@ -299,10 +366,26 @@ def editar_categoria(request, pk):
 
 @user_passes_test(es_admin, login_url='login')
 def eliminar_categoria(request, pk):
-    categoria = get_object_or_404(Categoria, pk=pk)
+    categoria = Categoria.objects.filter(pk=pk).first()
+    if not categoria:
+        messages.error(request, 'La categoría que intentas eliminar no existe o ya fue eliminada.')
+        return redirect('lista_categorias')
+
+
+    # Validar si tiene películas asociadas antes de eliminar
+    peliculas_asociadas = categoria.peliculas.count()
+    if peliculas_asociadas > 0:
+        messages.error(
+            request,
+            f'No se puede eliminar "{categoria.nombre}" porque tiene {peliculas_asociadas} película(s) asignada(s).'
+        )
+        return redirect('lista_categorias')
+
+
     if request.method == 'POST':
+        nombre = categoria.nombre
         categoria.delete()
-        messages.success(request, 'Categoría eliminada correctamente.')
+        messages.success(request, f'Categoría "{nombre}" eliminada correctamente.')
         return redirect('lista_categorias')
     return render(request, 'confirmar_eliminar.html', {
         'objeto': categoria.nombre,
@@ -319,7 +402,12 @@ def eliminar_categoria(request, pk):
 
 
 def detalle_pelicula(request, pk):
-    pelicula = get_object_or_404(_queryset_peliculas_optimizado(), pk=pk)
+    pelicula = _queryset_peliculas_optimizado().filter(pk=pk).first()
+    if not pelicula:
+        messages.error(request, 'La película solicitada no existe o fue retirada del catálogo.')
+        return redirect('lista_peliculas')
+
+
     resenas = pelicula.resenas.select_related('usuario').all()
     ya_reseno = request.user.is_authenticated and resenas.filter(usuario=request.user).exists()
 
@@ -344,6 +432,8 @@ def detalle_pelicula(request, pk):
             except IntegrityError:
                 messages.warning(request, 'Ya existe una reseña tuya para esta película.')
             return redirect('detalle_pelicula', pk=pk)
+        else:
+            messages.error(request, 'Revisa tu calificación y comentario antes de publicar.')
     else:
         form = ResenaForm()
 
@@ -363,7 +453,12 @@ def detalle_pelicula(request, pk):
 
 @login_required
 def editar_resena(request, pk):
-    resena = get_object_or_404(Resena, pk=pk)
+    resena = Resena.objects.filter(pk=pk).first()
+    if not resena:
+        messages.error(request, 'La reseña que intentas editar no existe.')
+        return redirect('lista_peliculas')
+
+
     if resena.usuario != request.user and not es_admin(request.user):
         messages.error(request, 'No tienes permiso para editar esta reseña.')
         return redirect('detalle_pelicula', pk=resena.pelicula.pk)
@@ -386,7 +481,12 @@ def editar_resena(request, pk):
 
 @login_required
 def eliminar_resena(request, pk):
-    resena = get_object_or_404(Resena, pk=pk)
+    resena = Resena.objects.filter(pk=pk).first()
+    if not resena:
+        messages.error(request, 'La reseña que intentas eliminar no existe o ya fue eliminada.')
+        return redirect('lista_peliculas')
+
+
     pelicula_pk = resena.pelicula.pk
     if resena.usuario != request.user and not es_admin(request.user):
         messages.error(request, 'No tienes permiso para eliminar esta reseña.')
