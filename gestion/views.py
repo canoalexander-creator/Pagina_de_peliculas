@@ -105,7 +105,7 @@ def cerrar_sesion(request):
 
 
 # ==========================================
-# INICIO Y DASHBOARD ADMINISTRATIVO
+# INICIO Y DASHBOARD ADMINISTRATIVO (TAREA 4)
 # ==========================================
 
 
@@ -128,6 +128,7 @@ def inicio(request):
 def dashboard_admin(request):
     resumen_resenas = Resena.objects.aggregate(
         total_resenas=Count('id'),
+        promedio_global=Avg('calificacion'),
         total_comentarios=Count(
             'id',
             filter=~Q(comentario__isnull=True) & ~Q(comentario__exact='')
@@ -135,22 +136,62 @@ def dashboard_admin(request):
     )
 
 
+    total_peliculas = Pelicula.objects.count()
+    total_categorias = Categoria.objects.count()
+    total_usuarios = User.objects.count()
+    total_admins = User.objects.filter(Q(is_staff=True) | Q(is_superuser=True)).distinct().count()
+
+
+    peliculas_con_resena = Pelicula.objects.filter(resenas__isnull=False).distinct().count()
+    peliculas_sin_resena = total_peliculas - peliculas_con_resena
+    porcentaje_resenadas = round((peliculas_con_resena / total_peliculas) * 100, 1) if total_peliculas > 0 else 0
+
+
     peliculas_recientes = _queryset_peliculas_optimizado().order_by('-id')[:5]
+
+
+    top_peliculas = _queryset_peliculas_optimizado().filter(
+        num_resenas__gt=0
+    ).order_by('-avg_calificacion', '-num_resenas')[:5]
+
+
     categorias_con_conteo = Categoria.objects.annotate(
         num_peliculas=Count('peliculas')
-    ).order_by('-num_peliculas')
+    ).order_by('-num_peliculas', 'nombre')
+
+
+    categorias_activas = categorias_con_conteo.filter(num_peliculas__gt=0).count()
     resenas_recientes = Resena.objects.select_related('pelicula', 'usuario').order_by('-fecha_creacion')[:5]
 
 
+    chart_categorias_labels = [cat.nombre for cat in categorias_con_conteo]
+    chart_categorias_data = [cat.num_peliculas for cat in categorias_con_conteo]
+
+
+    chart_top_labels = [p.titulo[:22] + ('…' if len(p.titulo) > 22 else '') for p in top_peliculas]
+    chart_top_data = [round(float(p.avg_calificacion or 0), 2) for p in top_peliculas]
+
+
     return render(request, 'dashboard.html', {
-        'total_peliculas': Pelicula.objects.count(),
-        'total_categorias': Categoria.objects.count(),
+        'total_peliculas': total_peliculas,
+        'total_categorias': total_categorias,
+        'categorias_activas': categorias_activas,
         'total_resenas': resumen_resenas['total_resenas'] or 0,
         'total_comentarios': resumen_resenas['total_comentarios'] or 0,
-        'total_usuarios': User.objects.count(),
+        'promedio_global': round(float(resumen_resenas['promedio_global'] or 0), 1),
+        'total_usuarios': total_usuarios,
+        'total_admins': total_admins,
+        'peliculas_con_resena': peliculas_con_resena,
+        'peliculas_sin_resena': peliculas_sin_resena,
+        'porcentaje_resenadas': porcentaje_resenadas,
         'peliculas_recientes': peliculas_recientes,
+        'top_peliculas': top_peliculas,
         'categorias_con_conteo': categorias_con_conteo,
         'resenas_recientes': resenas_recientes,
+        'chart_categorias_labels': chart_categorias_labels,
+        'chart_categorias_data': chart_categorias_data,
+        'chart_top_labels': chart_top_labels,
+        'chart_top_data': chart_top_data,
     })
 
 
@@ -174,14 +215,12 @@ def lista_peliculas(request):
 
 
     if categoria_id:
-        # Validar que el ID sea numérico y que la categoría exista en BD
         if not categoria_id.isdigit() or not Categoria.objects.filter(pk=categoria_id).exists():
             messages.warning(request, 'La categoría seleccionada no existe o fue eliminada.')
             return redirect('lista_peliculas')
         peliculas_qs = peliculas_qs.filter(categoria_id=categoria_id)
 
 
-    # Mensaje dinámico si el filtro/búsqueda no encontró existencias
     if (q or categoria_id) and not peliculas_qs.exists():
         messages.info(request, 'No se encontraron películas que coincidan con tu búsqueda.')
 
@@ -218,7 +257,6 @@ def lista_peliculas(request):
 
 @user_passes_test(es_admin, login_url='login')
 def crear_pelicula(request):
-    # Validar que exista al menos una categoría antes de registrar películas
     if not Categoria.objects.exists():
         messages.warning(request, 'Debes registrar al menos una categoría antes de agregar películas.')
         return redirect('crear_categoria')
@@ -228,7 +266,6 @@ def crear_pelicula(request):
         form = PeliculaForm(request.POST)
         if form.is_valid():
             titulo = form.cleaned_data['titulo'].strip()
-            # Validar existencia previa (evitar duplicados)
             if Pelicula.objects.filter(titulo__iexact=titulo).exists():
                 messages.warning(request, f'La película "{titulo}" ya existe en el catálogo.')
                 return render(request, 'form_pelicula.html', {'form': form, 'accion': 'Agregar'})
@@ -258,7 +295,6 @@ def editar_pelicula(request, pk):
         form = PeliculaForm(request.POST, instance=pelicula)
         if form.is_valid():
             titulo = form.cleaned_data['titulo'].strip()
-            # Validar que no exista otra película con el mismo título
             if Pelicula.objects.filter(titulo__iexact=titulo).exclude(pk=pelicula.pk).exists():
                 messages.warning(request, f'Ya existe otra película registrada con el título "{titulo}".')
                 return render(request, 'form_pelicula.html', {'form': form, 'accion': 'Editar'})
@@ -372,7 +408,6 @@ def eliminar_categoria(request, pk):
         return redirect('lista_categorias')
 
 
-    # Validar si tiene películas asociadas antes de eliminar
     peliculas_asociadas = categoria.peliculas.count()
     if peliculas_asociadas > 0:
         messages.error(
