@@ -1,174 +1,642 @@
 [
 {
-  "model": "gestion.categoria",
-  "pk": 1,
-  "fields": {
-    "nombre": "terror",
-    "descripcion": ""
-  }
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$lbFqBN58b87ilixic1X9x0$NSy6zJbCJOggKt4nW4s08XS+2BckPSvTmeEzw4KMzMQ=",
+        "last_login": "2026-12-07T21:55:58.784Z",
+        "is_superuser": true,
+        "username": "snaploza",
+        "first_name": "",
+        "last_name": "",
+        "email": "santiagolozada2326@gmail.com",
+        "is_staff": true,
+        "is_active": true,
+        "date_joined": "2026-12-07T21:23:04.886Z",
+        "groups": [],
+        "user_permissions": []
+    }
 },
 {
-  "model": "gestion.categoria",
-  "pk": 2,
-  "fields": {
-    "nombre": "romance",
-    "descripcion": ""
-  }
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$vc57lqGTc3CFh0MSqMAjag$ULafyYNRA2vImND+LmlPGmXzNRpMiLrbHErsGiBA+uk=",
+        "last_login": "2026-12-07T22:32:48.650Z",
+        "is_superuser": false,
+        "username": "santiago",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-12-07T22:32:48.167Z",
+        "groups": [],
+        "user_permissions": []
+    }
 },
 {
-  "model": "gestion.categoria",
-  "pk": 3,
-  "fields": {
-    "nombre": "comedia",
-    "descripcion": ""
-  }
+    "model": "auth.user",
+    "pk": 3,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$YfVPEOQnxhlCC6WUfQmhSL$JL9muHun7iorcap0igYqNrPlcJ/juCe8/nq65bm/eus=",
+        "last_login": "2026-12-07T22:38:55.975Z",
+        "is_superuser": false,
+        "username": "berumenjosman@gmail.com",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-12-07T22:38:55.437Z",
+        "groups": [],
+        "user_permissions": []
+    }
 },
 {
-  "model": "gestion.categoria",
-  "pk": 4,
-  "fields": {
-    "nombre": "accion",
-    "descripcion": ""
-  }
+    "model": "auth.user",
+    "pk": 4,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$OZEqE8gBNsqijkf1amr2qq$0u4WKZhZWKhwm7ynztjJ8LEG8SkWNrMUTqyRmb9WmxY=",
+        "last_login": "2026-12-07T22:44:04.682Z",
+        "is_superuser": false,
+        "username": "Alvaradoo",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-12-07T22:42:08.140Z",
+        "groups": [],
+        "user_permissions": []
+    }
 },
 {
-  "model": "gestion.categoria",
-  "pk": 5,
-  "fields": {
-    "nombre": "Suspenso",
-    "descripcion": "Peliculas de intriga y tension."
-  }
+    "model": "auth.user",
+    "pk": 5,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$7f0LYGd9DtcUYwkx92Y9ag$CKRupJQsGdxkq/VCQVGaumrt7QNKulN45U2ztLJ5kyo=",
+        "last_login": "2026-12-07T22:43:50.759Z",
+        "is_superuser": false,
+        "username": "Ian",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-12-07T22:43:50.265Z",
+        "groups": [],
+        "user_permissions": []
+    }
 },
 {
-  "model": "gestion.pelicula",
-  "pk": 1,
-  "fields": {
-    "titulo": "spiderman",
-    "director": "Sam Raimi",
-    "anio": 2002,
-    "sinopsis": "Spider-Man (2002), dirigida por Sam Raimi y protagonizada por Tobey Maguire, cuenta cómo el tímido estudiante Peter Parker obtiene poderes arácnidos tras ser mordido por una araña modificada genéticamente y asume el deber de proteger Nueva York como el Hombre Araña.",
-    "categoria": 4,
-    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-suB_n-6NxtvHhw8YBOYLl1l8Ciew_uT3m6rhlqSJzg&s=10"
-  }
+    "model": "auth.user",
+    "pk": 6,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$zOIxkn1cpg9FYYDZ6K1yev$CR9D0EpqbuhE4yAA5iORjP0SO9ekKstqmijjyAiRzco=",
+        "last_login": "2026-12-07T22:49:02.283Z",
+        "is_superuser": false,
+        "username": "guerrero.z.giovanni@cetis58.edu.mx",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-12-07T22:49:01.811Z",
+        "groups": [],
+        "user_permissions": []
+    }
 },
 {
-  "model": "gestion.pelicula",
-  "pk": 2,
-  "fields": {
-    "titulo": "Rapido y Furiosos",
-    "director": "Rob cohen",
-    "anio": 2001,
-    "sinopsis": "Rápido y furioso (2001) sigue a Brian O'Conner, un policía encubierto de Los Ángeles que se infiltra en el mundo de las carreras callejeras ilegales para investigar una serie de robos de camiones en marcha",
-    "categoria": 4,
-    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQH64bpfPViT4DCR8yTYF--rjtAxurMr1W0MTZqi8ZpCR_Y-goEbmQdwVyA&s=10"
-  }
+    "model": "auth.user",
+    "pk": 7,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$j3mfV37hw4bCpoUmxIFS3I$od+88g/eKPqSUcSDFx8cykS2Jl5+FpPj8YEqXY7O7BQ=",
+        "last_login": "2026-12-07T22:50:06.583Z",
+        "is_superuser": false,
+        "username": "sara",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-12-07T22:50:06.104Z",
+        "groups": [],
+        "user_permissions": []
+    }
 },
 {
-  "model": "gestion.pelicula",
-  "pk": 3,
-  "fields": {
-    "titulo": "Avengers: Endgame",
-    "director": "Anthony y Joe Russo",
-    "anio": 2019,
-    "sinopsis": "Avengers: Endgame , concluye la Saga del Infinito del Universo Cinematográfico de Marvel (UCM) mientras los Vengadores supervivientes viajan en el tiempo para revertir el chasquido de Thanos",
-    "categoria": 4,
-    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSftli7BHyKnBCrhw0D-D69bUmjv3kqJ2Q1facaFOyspQ&s=10"
-  }
+    "model": "auth.user",
+    "pk": 8,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$2LwzbP1WISNeFvoQr8Nhmk$UaFul2FI74FLexclt5Te9OqbWkipvngeAIvRLQUu/Ks=",
+        "last_login": "2026-12-07T22:52:09.568Z",
+        "is_superuser": false,
+        "username": "arturo",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-12-07T22:52:09.048Z",
+        "groups": [],
+        "user_permissions": []
+    }
 },
 {
-  "model": "gestion.pelicula",
-  "pk": 4,
-  "fields": {
-    "titulo": "Son como niños",
-    "director": "Dennis Dugan",
-    "anio": 2010,
-    "sinopsis": "es una comedia protagonizada por Adam Sandler, Kevin James, Chris Rock, David Spade y Rob Schneider\r\n El reencuentro: En 1978, cinco amigos de la infancia ganan un campeonato de baloncesto juvenil y celebran en una casa junto a un lago junto a su entrenador. Treinta años después, tras haber perdido el contacto y convertido en adultos con diversos problemas, se vuelven a reunir con sus familias en Nueva Inglaterra para asistir al funeral de su querido entrenado",
-    "categoria": 3,
-    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHOoqlI0UH3eostAzPbBi9d7Aq9hirs-KQFSzZBYTB1Q&s=10"
-  }
+    "model": "auth.user",
+    "pk": 9,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$tbAj6WwfLxRcZOsnhLeVRa$LNEw1kbZQp7Apo4tmgHE3auH4fti2A3Qf2UYRJiKMM0=",
+        "last_login": "2026-12-07T22:56:53.195Z",
+        "is_superuser": false,
+        "username": "yuliss",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-12-07T22:56:52.709Z",
+        "groups": [],
+        "user_permissions": []
+    }
 },
 {
-  "model": "gestion.pelicula",
-  "pk": 5,
-  "fields": {
-    "titulo": "¿Y dónde están las rubias?",
-    "director": "Keenen Ivory Wayans",
-    "anio": 2004,
-    "sinopsis": " El error en el FBI: Kevin y Marcus Copeland son dos agentes del FBI torpes que cometen un gran error en un operativo antidrogas.\r\n La misión: Para no ser despedidos, aceptan la humillante y sencilla tarea de escoltar a las hermanas Brittany y Tiffany Wilson unas millonarias herederas de un famoso hotel desde el aeropuerto hasta un evento en los Hamptons, ya que existe una amenaza de secuestro",
-    "categoria": 3,
-    "imagen": "https://static.wikia.nocookie.net/doblaje/images/f/fb/White_Chicks_Poster_Latino.jpg/revision/latest/thumbnail/width/360/height/360?cb=20240507060420&path-prefix=es"
-  }
+    "model": "auth.user",
+    "pk": 10,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$b83DM2iJPDourGpkQZCj6I$nk61xtxaLNNUH8D/1RUtc29ORo5WPEXIM0kHmajztWU=",
+        "last_login": "2026-12-07T23:04:33.185Z",
+        "is_superuser": false,
+        "username": "dulce",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-12-07T22:59:26.823Z",
+        "groups": [],
+        "user_permissions": []
+    }
 },
 {
-  "model": "gestion.pelicula",
-  "pk": 6,
-  "fields": {
-    "titulo": "La la land",
-    "director": "Damien Chazelle.",
-    "anio": 2016,
-    "sinopsis": "La historia sigue a dos jóvenes artistas que luchan por abrirse camino en Los Ángeles, California:\r\n Mia (Emma Stone) es una joven camarera y aspirante a actriz que asiste constantemente a audiciones sin éxito.\r\n Sebastian (Ryan Gosling) es un pianista de jazz apasionado y purista que sueña con abrir su propio club para mantener vivo este género musical, pero que sobrevive tocando en bares poco reconocidos.\r\nTras coincidir en varias ocasiones, ambos se conocen, se enamoran y se convierten en el mayor apoyo mutuo para alcanzar sus metas",
-    "categoria": 2,
-    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdI5_qZG4pJ-rIZL-ZAYXtDe_p-Pi_kz_IFM_ERyHiy9spFE5lDqnm68bn&s=10"
-  }
+    "model": "auth.user",
+    "pk": 11,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$QwuLJeoQDVIz59hos1UXNR$GviWlrxV50wJtWyJEG4RC33AO40j6x02UTIlUeLqqU4=",
+        "last_login": "2026-12-07T22:59:38.479Z",
+        "is_superuser": false,
+        "username": "brillely",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-12-07T22:59:37.920Z",
+        "groups": [],
+        "user_permissions": []
+    }
 },
 {
-  "model": "gestion.pelicula",
-  "pk": 7,
-  "fields": {
-    "titulo": "Chucky: El muñeco diabólico",
-    "director": "Tom holland",
-    "anio": 1988,
-    "sinopsis": "sigue al asesino en serie Charles Lee Ray, quien transfiere su alma mediante un ritual vudú a un muñeco \"Good Guys\" justo antes de morir a manos de la policía, para luego intentar poseer al niño Andy Barclay.",
-    "categoria": 1,
-    "imagen": "https://static.wikia.nocookie.net/doblaje/images/1/19/Chucky_el_m_d.png/revision/latest/scale-to-width-down/1200?cb=20251226191418&path-prefix=es"
-  }
+    "model": "auth.user",
+    "pk": 12,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$BrqwZEeAVo9uQyU9IzI44E$GCc1myEAVC7VDRLt30ZDS1qiKdohZoXWIgvHQ4tjMM0=",
+        "last_login": "2026-12-07T23:09:09.772Z",
+        "is_superuser": false,
+        "username": "Ximenapromax_",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-12-07T23:09:09.295Z",
+        "groups": [],
+        "user_permissions": []
+    }
 },
 {
-  "model": "gestion.pelicula",
-  "pk": 8,
-  "fields": {
-    "titulo": "Diario de una pasion",
-    "director": "Nick Cassavetes",
-    "anio": 2004,
-    "sinopsis": "El romance de verano (1940): Allie Hamilton (Rachel McAdams), una joven de la alta sociedad, y Noah Calhoun (Ryan Gosling), un joven obrero de clase trabajadora, se conocen en un carnaval y viven un amor de verano intenso. Los padres de Allie desaprueban la relación por la diferencia de recursos económicos y obligan a separarlos.",
-    "categoria": 2,
-    "imagen": "https://play-lh.googleusercontent.com/twMlheL9xiCUH8QL7B5TXKO8Zt9FUfv5KYJo4hW8p66i-vcdn132584KJU4jlQllYNM"
-  }
+    "model": "auth.user",
+    "pk": 13,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$j3Vw3mip8UQAnQlF7IxAVP$AfwgjRj5y/KuZDpQBktYYOO8/TcvHDiR4bJfhyKUJuE=",
+        "last_login": "2026-12-07T23:10:48.402Z",
+        "is_superuser": false,
+        "username": "bryanagardu",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-12-07T23:10:47.912Z",
+        "groups": [],
+        "user_permissions": []
+    }
 },
 {
-  "model": "gestion.pelicula",
-  "pk": 9,
-  "fields": {
-    "titulo": "norbit",
-    "director": "Brian Robbins",
-    "anio": 2007,
-    "sinopsis": "Norbit es un hombre amable y tímido que fue abandonado de bebé en un orfanato y restaurante chino dirigido por el Sr. Wong. Con el tiempo, queda atrapado en un matrimonio abusivo con la dominante y agresiva Rasputia.\r\nSu vida cambia cuando Kate, su gran amor de la infancia, regresa al pueblo. A partir de ese reencuentro, Norbit intenta escapar de su matrimonio y recuperar su vida, mientras enfrenta los planes de la familia de Rasputia sobre el orfanato y el negocio local.",
-    "categoria": 3,
-    "imagen": "https://m.media-amazon.com/images/I/81N6lCiT4FL._AC_UF894,1000_QL80_.jpg"
-  }
+    "model": "auth.user",
+    "pk": 14,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$Lgg6b8Noa0LxdwT4CEcIBz$bJRfcJeiaCYzUxh0Ld+pC2sj/3FWgnOWenb12DwfxXM=",
+        "last_login": "2026-12-07T23:12:26.150Z",
+        "is_superuser": false,
+        "username": "Camurita",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-12-07T23:12:25.675Z",
+        "groups": [],
+        "user_permissions": []
+    }
 },
 {
-  "model": "gestion.pelicula",
-  "pk": 10,
-  "fields": {
-    "titulo": "scream 1",
-    "director": "Wes Craven",
-    "anio": 1996,
-    "sinopsis": "un asesino enmascarado conocido como Ghostface aterroriza al pueblo de Woodsboro un año después de la muerte de la madre de la adolescente Sidney Prescott, utilizando las reglas de las películas de terror en un juego mortal",
-    "categoria": 1,
-    "imagen": "https://m.media-amazon.com/images/M/MV5BMjA2NjU5MTg5OF5BMl5BanBnXkFtZTgwOTkyMzQxMDE@._V1_FMjpg_UX1000_.jpg"
-  }
+    "model": "gestion.categoria",
+    "pk": 1,
+    "fields": {
+        "nombre": "terror",
+        "descripcion": ""
+    }
 },
 {
-  "model": "gestion.pelicula",
-  "pk": 11,
-  "fields": {
-    "titulo": "Guardianes de la Galaxia",
-    "director": "James Gunn",
-    "anio": 2014,
-    "sinopsis": "La historia sigue a Peter Quill (un aventurero terrestre abducido de niño) tras robar un misterioso orbe codiciado por el villano Ronan. Perseguido por cazarrecompensas, Quill forma una alianza poco probable con otros cuatro marginados",
-    "categoria": 4,
-    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXLNnkjXUs6Swy4OiCUIqOiOi1sAkSFSnR481D_-Lqhw&s"
-  }
+    "model": "gestion.categoria",
+    "pk": 2,
+    "fields": {
+        "nombre": "romance",
+        "descripcion": ""
+    }
+},
+{
+    "model": "gestion.categoria",
+    "pk": 3,
+    "fields": {
+        "nombre": "comedia",
+        "descripcion": ""
+    }
+},
+{
+    "model": "gestion.categoria",
+    "pk": 4,
+    "fields": {
+        "nombre": "accion",
+        "descripcion": ""
+    }
+},
+{
+    "model": "gestion.categoria",
+    "pk": 5,
+    "fields": {
+        "nombre": "Suspenso",
+        "descripcion": "Peliculas de intriga y tension."
+    }
+},
+{
+    "model": "gestion.pelicula",
+    "pk": 1,
+    "fields": {
+        "titulo": "spiderman",
+        "director": "Sam Raimi",
+        "anio": 2002,
+        "sinopsis": "Spider-Man (2002), dirigida por Sam Raimi y protagonizada por Tobey Maguire, cuenta cómo el tímido estudiante Peter Parker obtiene poderes arácnidos tras ser mordido por una araña modificada genéticamente y asume el deber de proteger Nueva York como el Hombre Araña.",
+        "categoria": 4,
+        "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-suB_n-6NxtvHhw8YBOYLl1l8Ciew_uT3m6rhlqSJzg&s=10"
+    }
+},
+{
+    "model": "gestion.pelicula",
+    "pk": 2,
+    "fields": {
+        "titulo": "Rapido y Furiosos",
+        "director": "Rob cohen",
+        "anio": 2001,
+        "sinopsis": "Rápido y furioso (2001) sigue a Brian O'Conner, un policía encubierto de Los Ángeles que se infiltra en el mundo de las carreras callejeras ilegales para investigar una serie de robos de camiones en marcha",
+        "categoria": 4,
+        "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQH64bpfPViT4DCR8yTYF--rjtAxurMr1W0MTZqi8ZpCR_Y-goEbmQdwVyA&s=10"
+    }
+},
+{
+    "model": "gestion.pelicula",
+    "pk": 3,
+    "fields": {
+        "titulo": "Avengers: Endgame",
+        "director": "Anthony y Joe Russo",
+        "anio": 2019,
+        "sinopsis": "Avengers: Endgame , concluye la Saga del Infinito del Universo Cinematográfico de Marvel (UCM) mientras los Vengadores supervivientes viajan en el tiempo para revertir el chasquido de Thanos",
+        "categoria": 4,
+        "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSftli7BHyKnBCrhw0D-D69bUmjv3kqJ2Q1facaFOyspQ&s=10"
+    }
+},
+{
+    "model": "gestion.pelicula",
+    "pk": 4,
+    "fields": {
+        "titulo": "Son como niños",
+        "director": "Dennis Dugan",
+        "anio": 2010,
+        "sinopsis": "es una comedia protagonizada por Adam Sandler, Kevin James, Chris Rock, David Spade y Rob Schneider\r\n El reencuentro: En 1978, cinco amigos de la infancia ganan un campeonato de baloncesto juvenil y celebran en una casa junto a un lago junto a su entrenador. Treinta años después, tras haber perdido el contacto y convertido en adultos con diversos problemas, se vuelven a reunir con sus familias en Nueva Inglaterra para asistir al funeral de su querido entrenado",
+        "categoria": 3,
+        "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHOoqlI0UH3eostAzPbBi9d7Aq9hirs-KQFSzZBYTB1Q&s=10"
+    }
+},
+{
+    "model": "gestion.pelicula",
+    "pk": 5,
+    "fields": {
+        "titulo": "¿Y dónde están las rubias?",
+        "director": "Keenen Ivory Wayans",
+        "anio": 2004,
+        "sinopsis": " El error en el FBI: Kevin y Marcus Copeland son dos agentes del FBI torpes que cometen un gran error en un operativo antidrogas.\r\n La misión: Para no ser despedidos, aceptan la humillante y sencilla tarea de escoltar a las hermanas Brittany y Tiffany Wilson unas millonarias herederas de un famoso hotel desde el aeropuerto hasta un evento en los Hamptons, ya que existe una amenaza de secuestro",
+        "categoria": 3,
+        "imagen": "https://static.wikia.nocookie.net/doblaje/images/f/fb/White_Chicks_Poster_Latino.jpg/revision/latest/thumbnail/width/360/height/360?cb=20240507060420&path-prefix=es"
+    }
+},
+{
+    "model": "gestion.pelicula",
+    "pk": 6,
+    "fields": {
+        "titulo": "La la land",
+        "director": "Damien Chazelle.",
+        "anio": 2016,
+        "sinopsis": "La historia sigue a dos jóvenes artistas que luchan por abrirse camino en Los Ángeles, California:\r\n Mia (Emma Stone) es una joven camarera y aspirante a actriz que asiste constantemente a audiciones sin éxito.\r\n Sebastian (Ryan Gosling) es un pianista de jazz apasionado y purista que sueña con abrir su propio club para mantener vivo este género musical, pero que sobrevive tocando en bares poco reconocidos.\r\nTras coincidir en varias ocasiones, ambos se conocen, se enamoran y se convierten en el mayor apoyo mutuo para alcanzar sus metas",
+        "categoria": 2,
+        "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdI5_qZG4pJ-rIZL-ZAYXtDe_p-Pi_kz_IFM_ERyHiy9spFE5lDqnm68bn&s=10"
+    }
+},
+{
+    "model": "gestion.pelicula",
+    "pk": 7,
+    "fields": {
+        "titulo": "Chucky: El muñeco diabólico",
+        "director": "Tom holland",
+        "anio": 1988,
+        "sinopsis": "sigue al asesino en serie Charles Lee Ray, quien transfiere su alma mediante un ritual vudú a un muñeco \"Good Guys\" justo antes de morir a manos de la policía, para luego intentar poseer al niño Andy Barclay.",
+        "categoria": 1,
+        "imagen": "https://static.wikia.nocookie.net/doblaje/images/1/19/Chucky_el_m_d.png/revision/latest/scale-to-width-down/1200?cb=20251226191418&path-prefix=es"
+    }
+},
+{
+    "model": "gestion.pelicula",
+    "pk": 8,
+    "fields": {
+        "titulo": "Diario de una pasion",
+        "director": "Nick Cassavetes",
+        "anio": 2004,
+        "sinopsis": "El romance de verano (1940): Allie Hamilton (Rachel McAdams), una joven de la alta sociedad, y Noah Calhoun (Ryan Gosling), un joven obrero de clase trabajadora, se conocen en un carnaval y viven un amor de verano intenso. Los padres de Allie desaprueban la relación por la diferencia de recursos económicos y obligan a separarlos.",
+        "categoria": 2,
+        "imagen": "https://play-lh.googleusercontent.com/twMlheL9xiCUH8QL7B5TXKO8Zt9FUfv5KYJo4hW8p66i-vcdn132584KJU4jlQllYNM"
+    }
+},
+{
+    "model": "gestion.pelicula",
+    "pk": 9,
+    "fields": {
+        "titulo": "norbit",
+        "director": "Brian Robbins",
+        "anio": 2007,
+        "sinopsis": "Norbit es un hombre amable y tímido que fue abandonado de bebé en un orfanato y restaurante chino dirigido por el Sr. Wong. Con el tiempo, queda atrapado en un matrimonio abusivo con la dominante y agresiva Rasputia.\r\nSu vida cambia cuando Kate, su gran amor de la infancia, regresa al pueblo. A partir de ese reencuentro, Norbit intenta escapar de su matrimonio y recuperar su vida, mientras enfrenta los planes de la familia de Rasputia sobre el orfanato y el negocio local.",
+        "categoria": 3,
+        "imagen": "https://m.media-amazon.com/images/I/81N6lCiT4FL._AC_UF894,1000_QL80_.jpg"
+    }
+},
+{
+    "model": "gestion.pelicula",
+    "pk": 10,
+    "fields": {
+        "titulo": "scream 1",
+        "director": "Wes Craven",
+        "anio": 1996,
+        "sinopsis": "un asesino enmascarado conocido como Ghostface aterroriza al pueblo de Woodsboro un año después de la muerte de la madre de la adolescente Sidney Prescott, utilizando las reglas de las películas de terror en un juego mortal",
+        "categoria": 1,
+        "imagen": "https://m.media-amazon.com/images/M/MV5BMjA2NjU5MTg5OF5BMl5BanBnXkFtZTgwOTkyMzQxMDE@._V1_FMjpg_UX1000_.jpg"
+    }
+},
+{
+    "model": "gestion.pelicula",
+    "pk": 11,
+    "fields": {
+        "titulo": "Guardianes de la Galaxia",
+        "director": "James Gunn",
+        "anio": 2014,
+        "sinopsis": "La historia sigue a Peter Quill (un aventurero terrestre abducido de niño) tras robar un misterioso orbe codiciado por el villano Ronan. Perseguido por cazarrecompensas, Quill forma una alianza poco probable con otros cuatro marginados",
+        "categoria": 4,
+        "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXLNnkjXUs6Swy4OiCUIqOiOi1sAkSFSnR481D_-Lqhw&s"
+    }
+},
+{
+    "model": "gestion.resena",
+    "pk": 1,
+    "fields": {
+        "pelicula": 11,
+        "usuario": 1,
+        "calificacion": 5,
+        "comentario": "buena pelicula",
+        "fecha_creacion": "2026-12-07T21:57:06.991Z",
+        "fecha_actualizacion": "2026-12-07T21:57:06.992Z"
+    }
+},
+{
+    "model": "gestion.resena",
+    "pk": 2,
+    "fields": {
+        "pelicula": 4,
+        "usuario": 2,
+        "calificacion": 5,
+        "comentario": "De mis películas favoritas",
+        "fecha_creacion": "2026-12-07T22:33:22.348Z",
+        "fecha_actualizacion": "2026-12-07T22:33:22.348Z"
+    }
+},
+{
+    "model": "gestion.resena",
+    "pk": 3,
+    "fields": {
+        "pelicula": 1,
+        "usuario": 5,
+        "calificacion": 5,
+        "comentario": "buena película me gustó mucho 🙂",
+        "fecha_creacion": "2026-12-07T22:44:44.219Z",
+        "fecha_actualizacion": "2026-12-07T22:44:44.219Z"
+    }
+},
+{
+    "model": "gestion.resena",
+    "pk": 4,
+    "fields": {
+        "pelicula": 3,
+        "usuario": 4,
+        "calificacion": 5,
+        "comentario": "Es muy buena película, de mis favs",
+        "fecha_creacion": "2026-12-07T22:47:45.517Z",
+        "fecha_actualizacion": "2026-12-07T22:47:45.517Z"
+    }
+},
+{
+    "model": "gestion.resena",
+    "pk": 5,
+    "fields": {
+        "pelicula": 10,
+        "usuario": 6,
+        "calificacion": 5,
+        "comentario": "Es divertida",
+        "fecha_creacion": "2026-12-07T22:49:49.198Z",
+        "fecha_actualizacion": "2026-12-07T22:49:49.198Z"
+    }
+},
+{
+    "model": "gestion.resena",
+    "pk": 6,
+    "fields": {
+        "pelicula": 8,
+        "usuario": 8,
+        "calificacion": 5,
+        "comentario": "Hermosa reseña",
+        "fecha_creacion": "2026-12-07T22:52:27.706Z",
+        "fecha_actualizacion": "2026-12-07T22:52:27.707Z"
+    }
+},
+{
+    "model": "gestion.resena",
+    "pk": 7,
+    "fields": {
+        "pelicula": 1,
+        "usuario": 7,
+        "calificacion": 5,
+        "comentario": "Mi peli fav la mejor, la amo!",
+        "fecha_creacion": "2026-12-07T22:54:49.913Z",
+        "fecha_actualizacion": "2026-12-07T22:54:49.913Z"
+    }
+},
+{
+    "model": "gestion.resena",
+    "pk": 8,
+    "fields": {
+        "pelicula": 3,
+        "usuario": 7,
+        "calificacion": 5,
+        "comentario": "Algo bien recomendada",
+        "fecha_creacion": "2026-12-07T22:56:01.926Z",
+        "fecha_actualizacion": "2026-12-07T22:56:01.926Z"
+    }
+},
+{
+    "model": "gestion.resena",
+    "pk": 9,
+    "fields": {
+        "pelicula": 8,
+        "usuario": 10,
+        "calificacion": 5,
+        "comentario": "Simplemente perfecta",
+        "fecha_creacion": "2026-12-07T23:00:36.541Z",
+        "fecha_actualizacion": "2026-12-07T23:00:36.541Z"
+    }
+},
+{
+    "model": "gestion.resena",
+    "pk": 10,
+    "fields": {
+        "pelicula": 8,
+        "usuario": 11,
+        "calificacion": 5,
+        "comentario": "Hermosa reseña",
+        "fecha_creacion": "2026-12-07T23:01:40.448Z",
+        "fecha_actualizacion": "2026-12-07T23:01:40.448Z"
+    }
+},
+{
+    "model": "gestion.resena",
+    "pk": 11,
+    "fields": {
+        "pelicula": 9,
+        "usuario": 11,
+        "calificacion": 5,
+        "comentario": "Muy buena reseña",
+        "fecha_creacion": "2026-12-07T23:02:19.090Z",
+        "fecha_actualizacion": "2026-12-07T23:02:19.090Z"
+    }
+},
+{
+    "model": "gestion.resena",
+    "pk": 12,
+    "fields": {
+        "pelicula": 10,
+        "usuario": 11,
+        "calificacion": 5,
+        "comentario": "Muy buena reseña",
+        "fecha_creacion": "2026-12-07T23:03:10.536Z",
+        "fecha_actualizacion": "2026-12-07T23:03:10.536Z"
+    }
+},
+{
+    "model": "gestion.resena",
+    "pk": 13,
+    "fields": {
+        "pelicula": 7,
+        "usuario": 11,
+        "calificacion": 5,
+        "comentario": "Está buena",
+        "fecha_creacion": "2026-12-07T23:03:50.576Z",
+        "fecha_actualizacion": "2026-12-07T23:03:50.576Z"
+    }
+},
+{
+    "model": "gestion.resena",
+    "pk": 14,
+    "fields": {
+        "pelicula": 8,
+        "usuario": 12,
+        "calificacion": 5,
+        "comentario": "Me gustó verla es entretenida",
+        "fecha_creacion": "2026-12-07T23:11:06.663Z",
+        "fecha_actualizacion": "2026-12-07T23:11:06.663Z"
+    }
+},
+{
+    "model": "gestion.resena",
+    "pk": 15,
+    "fields": {
+        "pelicula": 7,
+        "usuario": 13,
+        "calificacion": 5,
+        "comentario": "ME ENCANTA!!!!",
+        "fecha_creacion": "2026-12-07T23:12:18.929Z",
+        "fecha_actualizacion": "2026-12-07T23:12:18.929Z"
+    }
+},
+{
+    "model": "gestion.resena",
+    "pk": 16,
+    "fields": {
+        "pelicula": 6,
+        "usuario": 14,
+        "calificacion": 2,
+        "comentario": "Me hizo llorar",
+        "fecha_creacion": "2026-12-07T23:14:02.772Z",
+        "fecha_actualizacion": "2026-12-07T23:14:02.772Z"
+    }
+},
+{
+    "model": "gestion.resena",
+    "pk": 17,
+    "fields": {
+        "pelicula": 11,
+        "usuario": 14,
+        "calificacion": 1,
+        "comentario": "Muy aburrida",
+        "fecha_creacion": "2026-12-07T23:14:42.930Z",
+        "fecha_actualizacion": "2026-12-07T23:14:42.930Z"
+    }
+},
+{
+    "model": "gestion.resena",
+    "pk": 18,
+    "fields": {
+        "pelicula": 5,
+        "usuario": 14,
+        "calificacion": 5,
+        "comentario": "Me gustó el negro",
+        "fecha_creacion": "2026-12-07T23:15:05.407Z",
+        "fecha_actualizacion": "2026-12-07T23:15:05.407Z"
+    }
 }
 ]
