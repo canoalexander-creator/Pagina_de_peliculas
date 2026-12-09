@@ -1,3 +1,6 @@
+<img width="1020" height="506" alt="image" src="https://github.com/user-attachments/assets/3cf283da-9987-4c54-8ca4-8dd1ec2106ad" />
+
+
 # 🎬 Página de Películas — Catálogo Web (Sprint 1)
 
 Aplicación web desarrollada en **Django 5.2** para la gestión y catalogación de películas organizadas por categoría/género. Este documento detalla la arquitectura del proyecto, el diccionario de datos correspondiente al **Sprint 1** y la guía de instalación local.
